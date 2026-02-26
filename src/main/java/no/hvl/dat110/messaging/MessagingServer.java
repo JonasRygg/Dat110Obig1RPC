@@ -2,8 +2,7 @@ package no.hvl.dat110.messaging;
 
 import java.io.IOException;
 import java.net.ServerSocket;
-
-import no.hvl.dat110.TODO;
+import java.net.Socket;
 
 public class MessagingServer {
 
@@ -13,11 +12,8 @@ public class MessagingServer {
 	public MessagingServer(int port) {
 
 		try {
-
 			this.welcomeSocket = new ServerSocket(port);
-
 		} catch (IOException ex) {
-
 			System.out.println("Messaging server: " + ex.getMessage());
 			ex.printStackTrace();
 		}
@@ -26,32 +22,29 @@ public class MessagingServer {
 	// accept an incoming connection from a client
 	public MessageConnection accept() {
 
-		MessageConnection connection = null;
+		try {
+			// accept TCP connection
+			Socket clientSocket = welcomeSocket.accept();
 
-		// TODO - START
-		// accept TCP connection on welcome socket and create messaging connection to be returned
+			// create messaging connection and return it
+			return new MessageConnection(clientSocket);
 
-		if (true)
-			throw new UnsupportedOperationException(TODO.method());
-		
-		// TODO - END
-		
-		return connection;
-
+		} catch (IOException ex) {
+			System.out.println("Messaging server accept: " + ex.getMessage());
+			ex.printStackTrace();
+			return null;
+		}
 	}
 
 	public void stop() {
 
 		if (welcomeSocket != null) {
-
 			try {
 				welcomeSocket.close();
 			} catch (IOException ex) {
-
 				System.out.println("Messaging server: " + ex.getMessage());
 				ex.printStackTrace();
 			}
 		}
 	}
-
 }
